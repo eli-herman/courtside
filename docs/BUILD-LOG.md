@@ -13,3 +13,7 @@ Added the seven domain models, migration and raw admin screens. Both code roles 
 ## Step 3 · Scheduler
 
 Implemented pure-Python team and scramble schedules with numbered court waves. Even team rosters continue the circle across weeks. Odd rosters use rotating Hamiltonian cycles and carry a half-game forward when an exact weekly count is impossible. Scramble uses seeded greedy restarts and favors candidates with balanced byes. All 7 tests passed, including 16 games per team, the 8-team double round robin, court limits, and ten repeat-free rounds for seven players. A separate sweep of 128 seven-player schedules passed the partner and bye checks.
+
+## Step 4 · Standings
+
+Counted completed games for fixed teams or both scramble partners and retained unplayed entries at 0–0. Equal records use case-insensitive name order after wins, points and differential. All 9 tests passed, including each tiebreak and both scoring formats.
