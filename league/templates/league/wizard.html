@@ -1,0 +1,24 @@
+{% extends "league/base.html" %}{% block title %}Create league{% endblock %}{% block content %}
+<a class="back" href="{% url 'leagues' %}">← League desk</a>
+<div class="page-head"><div><p class="meta">{% if league %}{{ league.name }}{% else %}League setup{% endif %}</p>
+<h1>{% if step == 'settings' %}Create a league{% elif step == 'divisions' %}Set up divisions{% elif step == 'roster' %}Add the players{% elif step == 'generate' %}Generate schedule{% else %}Review schedule{% endif %}</h1></div></div>
+<ol class="steps" aria-label="League setup">{% for key,label in wizard_steps %}<li {% if step == key %}aria-current="step"{% endif %}>{{ label }}</li>{% endfor %}</ol>
+<form method="post" class="panel wizard">{% csrf_token %}
+{% if step == 'settings' %}<div class="fields">{{ form.as_p }}</div>
+{% elif step == 'divisions' %}{{ formset.management_form }}{{ formset.non_form_errors }}
+<div id="division-forms">{% for f in formset %}<fieldset><legend>Division {{ forloop.counter }}</legend>{{ f.as_p }}</fieldset>{% endfor %}</div>
+<template id="empty-division"><fieldset><legend>New division</legend>{{ formset.empty_form.as_p }}</fieldset></template>
+<button type="button" id="add-division">Add another division</button>
+<script>document.getElementById('add-division').onclick = function () {
+const total = document.getElementById('id_form-TOTAL_FORMS');
+if (Number(total.value) >= 12) return;
+const html = document.getElementById('empty-division').innerHTML.replaceAll('__prefix__', total.value);
+document.getElementById('division-forms').insertAdjacentHTML('beforeend', html);
+total.value = Number(total.value) + 1;
+this.disabled = Number(total.value) >= 12;
+};</script>
+{% elif step == 'roster' %}{% for d,f in entries %}<fieldset><legend>{{ d }}</legend>{{ f.as_p }}</fieldset>{% endfor %}
+{% elif step == 'generate' %}<p>{{ league.num_sessions }} session{{ league.num_sessions|pluralize }} starting {{ league.start_date|date:"M j, Y" }}.</p>
+{% for d in league.divisions.all %}<p><strong>{{ d }}</strong> · {{ d.players.count }} players · {{ d.courts_allowed }} court{{ d.courts_allowed|pluralize }}</p>{% endfor %}
+{% elif step == 'review' %}{% for division,games in previews %}<h2>{{ division }}</h2>{% include "league/schedule.html" %}{% endfor %}{% endif %}
+<button class="primary">{% if step == 'generate' %}Generate schedule{% elif step == 'review' %}Publish schedule{% else %}Continue →{% endif %}</button></form>{% endblock %}

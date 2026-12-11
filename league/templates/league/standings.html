@@ -1,0 +1,2 @@
+<table class="standings"><caption class="sr">Division standings</caption><thead><tr><th scope="col">{% if division.kind == 'scramble' %}Player{% else %}Team{% endif %}</th><th scope="col">W–L</th><th scope="col">Points</th><th scope="col"><abbr title="Point differential">Diff</abbr></th></tr></thead><tbody>
+{% for row in rows %}<tr><th scope="row">{{ row.name }}</th><td>{{ row.wins }}–{{ row.losses }}</td><td>{{ row.points }}</td><td>{% if row.differential > 0 %}+{% endif %}{{ row.differential }}</td></tr>{% endfor %}</tbody></table>

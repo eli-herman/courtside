@@ -17,3 +17,7 @@ Implemented pure-Python team and scramble schedules with numbered court waves. E
 ## Step 4 · Standings
 
 Counted completed games for fixed teams or both scramble partners and retained unplayed entries at 0–0. Equal records use case-insensitive name order after wins, points and differential. All 9 tests passed, including each tiebreak and both scoring formats.
+
+## Step 5 · Staff flow
+
+Built staff authentication, a resumable draft wizard, schedule review and publication, division codes, standings, audited score correction, roster additions, future-session regeneration and co-admin access. Regeneration operates within the selected division and preserves past dates and every game in a session with a recorded score. Removing an admin revokes staff access while preserving their account. All 13 tests and Django checks passed. The wizard produced Rachel’s 32 matches and every staff desk route redirected anonymous and non-staff requests to sign in.

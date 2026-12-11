@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}League desk{% endblock %} · Courtside</title>{% block assets %}{% endblock %}</head>
+<body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap nav-inner">
+<a class="brand" href="/"><i class="brand-mark" aria-hidden="true"></i>Courtside</a>
+<nav aria-label="Account">{% if user.is_staff %}<a href="{% url 'leagues' %}">League desk</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>{% else %}<a href="{% url 'login' %}">Staff sign in <span aria-hidden="true">↗</span></a>{% endif %}</nav></div></header>
+<main class="wrap" id="main">{% for message in messages %}<p role="status" class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}</main></body></html>

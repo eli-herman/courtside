@@ -1,0 +1,5 @@
+{% extends "league/base.html" %}{% block title %}Enter score{% endblock %}{% block content %}
+<a class="back" href="{% if staff_edit %}{% url 'manage' game.division_id %}{% else %}{% url 'division_home' %}{% endif %}">← Division schedule</a>
+<section class="panel narrow"><p class="meta">{{ game.division }} · Court {{ game.court }}</p><h1>{% if game.score_a != None %}Edit score{% else %}Enter score{% endif %}</h1><p>Session {{ game.session.number }} · Round {{ game.round }} · Wave {{ game.wave }}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="primary">Confirm score</button></form></section>
+{% if staff_edit %}<section class="panel narrow"><h2>Score history</h2>{% for edit in audit %}<p>{{ edit.old_a|default_if_none:"–" }}–{{ edit.old_b|default_if_none:"–" }} → {{ edit.new_a }}–{{ edit.new_b }}<br>{{ edit.who }} · {{ edit.when }}</p>{% empty %}<p>No scores entered yet.</p>{% endfor %}</section>{% endif %}{% endblock %}

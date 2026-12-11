@@ -1,0 +1,5 @@
+{% extends "league/base.html" %}{% block title %}League desk{% endblock %}{% block content %}
+<div class="page-head"><h1>League desk</h1><div class="actions"><a class="button" href="{% url 'admins' %}">Manage admins</a><a class="primary button" href="{% url 'create' %}">Create league</a></div></div>
+{% for league in leagues %}<article class="panel"><div class="meta">{{ league.get_status_display }} · {{ league.start_date }}</div><h2>{{ league.name }}</h2>
+{% if league.status == 'draft' %}<a class="button" href="{% url 'wizard' league.id 'continue' %}">Continue setup</a>{% else %}
+<div class="actions">{% for d in league.divisions.all %}<a class="button" href="{% url 'manage' d.pk %}">{{ d }} →</a>{% endfor %}</div>{% endif %}</article>{% empty %}<p>Create your first league to build its schedule.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,8 @@
+{% regroup games by session as sessions %}
+{% for s in sessions %}<section class="session"><div class="session-title"><h3>Session {{ s.grouper.number }}</h3><span>{{ s.grouper.date|date:"D, M j" }}</span></div>
+{% regroup s.list by round as rounds %}{% for r in rounds %}<div class="round"><h4>Round {{ r.grouper }}</h4>
+{% regroup r.list by wave as waves %}{% for w in waves %}<div class="wave"><h5>Wave {{ w.grouper }}</h5>
+{% for g in w.list %}<article class="match"><div class="court">Court {{ g.court }}</div><div class="sides">
+<div><span>{{ g.side_a }}</span><b>{{ g.score_a|default_if_none:"–" }}</b></div><div><span>{{ g.side_b }}</span><b>{{ g.score_b|default_if_none:"–" }}</b></div></div>
+{% if manage %}<a class="game-link" href="{% url 'edit_score' division.pk g.pk %}">Edit score</a>
+{% elif g.is_locked %}<span class="state">Locked</span>{% elif can_edit %}<a class="game-link" href="{% url 'player_score' g.pk %}">{% if g.score_a != None %}Edit score{% else %}Enter score{% endif %}</a>{% endif %}</article>{% endfor %}</div>{% endfor %}</div>{% endfor %}</section>{% empty %}<p>No games to show.</p>{% endfor %}

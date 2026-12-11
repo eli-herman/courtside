@@ -1,22 +1,21 @@
-"""
-URL configuration for pickleball_site project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
+from django.contrib.auth import views as auth
 from django.urls import path
 
+from league import staff
+
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("admin/", admin.site.urls),
+    path("login/", auth.LoginView.as_view(template_name="league/login.html"), name="login"),
+    path("logout/", auth.LogoutView.as_view(), name="logout"),
+    path("desk/", staff.leagues, name="leagues"),
+    path("desk/new/", staff.create, name="create"),
+    path("desk/leagues/<int:pk>/<slug:step>/", staff.wizard, name="wizard"),
+    path("desk/divisions/<int:pk>/", staff.division, name="manage"),
+    path("desk/divisions/<int:pk>/players/", staff.add_players, name="add_players"),
+    path("desk/divisions/<int:pk>/codes/<slug:role>/", staff.new_code, name="new_code"),
+    path("desk/divisions/<int:pk>/regenerate/", staff.future, name="future"),
+    path("desk/divisions/<int:pk>/games/<int:game_id>/", staff.edit_score, name="edit_score"),
+    path("desk/admins/", staff.admins, name="admins"),
+    path("desk/admins/<int:pk>/remove/", staff.remove_admin, name="remove_admin"),
 ]
