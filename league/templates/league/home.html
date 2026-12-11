@@ -1,0 +1,7 @@
+{% extends "league/base.html" %}{% block title %}Enter your code{% endblock %}{% block content %}
+<section class="entry"><div class="entry-form"><p class="meta">Waco Regional Tennis Center</p><h1>Enter your code<span class="dot">.</span></h1>
+<p class="intro">Open your division’s schedule, scores, and standings.</p>
+<form method="post">{% csrf_token %}<label for="code">Division code</label><input id="code" name="code" class="code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="ABC-DEF" required {% if error %}aria-invalid="true" aria-describedby="code-error"{% endif %}>
+{% if error %}<p id="code-error" role="alert" class="error">{{ error }}</p>{% endif %}
+<button class="primary">Open division <span aria-hidden="true">→</span></button></form></div>
+<div class="court-art" aria-hidden="true"><div class="court-lines"><i class="net"></i><i class="service"></i></div><i class="ball"></i><i class="ball-shadow"></i></div></section>{% endblock %}

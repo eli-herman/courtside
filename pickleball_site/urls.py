@@ -2,9 +2,13 @@ from django.contrib import admin
 from django.contrib.auth import views as auth
 from django.urls import path
 
-from league import staff
+from league import staff, views
 
 urlpatterns = [
+    path("", views.home, name="home"),
+    path("division/", views.division_home, name="division_home"),
+    path("division/player/", views.choose_player, name="choose_player"),
+    path("division/games/<int:pk>/score/", views.player_score, name="player_score"),
     path("admin/", admin.site.urls),
     path("login/", auth.LoginView.as_view(template_name="league/login.html"), name="login"),
     path("logout/", auth.LogoutView.as_view(), name="logout"),

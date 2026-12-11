@@ -21,3 +21,7 @@ Counted completed games for fixed teams or both scramble partners and retained u
 ## Step 5 · Staff flow
 
 Built staff authentication, a resumable draft wizard, schedule review and publication, division codes, standings, audited score correction, roster additions, future-session regeneration and co-admin access. Regeneration operates within the selected division and preserves past dates and every game in a session with a recorded score. Removing an admin revokes staff access while preserving their account. All 13 tests and Django checks passed. The wizard produced Rachel’s 32 matches and every staff desk route redirected anonymous and non-staff requests to sign in.
+
+## Step 6 · Public flow
+
+Connected code entry, dated schedules with now/next waves, standings, remembered player selection and score entry. Now/next uses the earliest two unfinished waves on today’s schedule. Each request checks the current code so replacement revokes earlier sessions. Games lock at local midnight on the session date plus the lock period. All 17 tests passed, including both code spellings, 11–6 standings, spectator and cross-division restrictions, the lock boundary and the audited staff correction.
