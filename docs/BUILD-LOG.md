@@ -25,3 +25,7 @@ Built staff authentication, a resumable draft wizard, schedule review and public
 ## Step 6 · Public flow
 
 Connected code entry, dated schedules with now/next waves, standings, remembered player selection and score entry. Now/next uses the earliest two unfinished waves on today’s schedule. Each request checks the current code so replacement revokes earlier sessions. Games lock at local midnight on the session date plus the lock period. All 17 tests passed, including both code spellings, 11–6 standings, spectator and cross-division restrictions, the lock boundary and the audited staff correction.
+
+## Step 7 · Design and demo
+
+Applied the court palette, mobile layouts, keyboard focus styles and large touch targets. Added an idempotent demo with two divisions, four scored games and a locally generated staff password. Production seeding leaves staff credentials to the environment. All 18 tests passed. Playwright captured [ten screenshots](screenshots/) of home, schedule, standings, score entry and wizard at 375px and 1280px. Both sizes passed horizontal overflow, visible control height and JavaScript error checks.

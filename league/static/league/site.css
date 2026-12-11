@@ -1,0 +1,143 @@
+/* Courtside · Waco Regional Tennis Center */
+:root {
+  --ink:#1f2933; --muted:#52665f; --green:#2f7d5b; --deep:#184d38;
+  --sky:#3a7ca5; --yellow:#e8c547; --paper:#f7f9f8; --line:#d2ded6; --error:#c2410c;
+}
+*,*::before,*::after {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+a {color:var(--deep);text-decoration:none}
+a:hover {text-decoration:underline;text-underline-offset:4px}
+.skip,.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus {z-index:5;top:0;left:0;width:auto;height:auto;clip-path:none;background:white;padding:12px}
+.wrap {width:min(100% - 40px,1080px);margin-inline:auto}
+main.wrap {padding-block:26px 68px}
+.mast {background:#fff;border-bottom:1px solid var(--line)}
+.nav-inner,.mast nav,.actions,.page-head,.code-row,.session-title,.tabs,.sessions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav-inner {min-height:76px;justify-content:space-between}
+.brand {display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--deep);font-size:26px;font-weight:780;letter-spacing:-1.8px}
+.brand:hover {text-decoration:none}
+.brand-mark {position:relative;width:27px;height:29px;transform:skew(-12deg);border:3px solid var(--green);border-radius:4px;
+background:linear-gradient(90deg,transparent 44%,var(--green) 45% 55%,transparent 56%),linear-gradient(transparent 43%,var(--green) 44% 57%,transparent 58%)}
+.mast nav {gap:12px}
+.mast nav a,.mast nav button,.back {display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:14px;font-weight:650}
+.mast nav button {border:0;padding:0;background:transparent;color:var(--muted)}
+h1,h2,h3,h4,h5,p {margin:0}
+h1,h2,h3 {color:var(--deep);line-height:1.08}
+h1 {font-size:clamp(36px,5vw,64px);letter-spacing:-.055em;font-weight:730;margin-bottom:16px}
+h2 {font-size:clamp(23px,3vw,32px);letter-spacing:-.045em;margin-bottom:16px}
+h3 {font-weight:700;font-size:24px;letter-spacing:-.035em}
+h4 {font-size:17px;font-weight:730}
+h5,.meta,.court,.wave>h5,.sessions,.steps,.state,.game-link {font-size:13px;font-weight:650}
+.meta,.court,.wave>h5,.state {letter-spacing:.07em;text-transform:uppercase}
+.meta {color:var(--green);margin-bottom:10px}
+.panel,.session {background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);margin-bottom:20px;overflow-wrap:anywhere}
+.narrow {max-width:590px;margin-inline:auto}
+.page-head {justify-content:space-between;align-items:flex-end;margin:10px 0 20px}
+.page-head h1 {margin-bottom:0}
+button,.button,.game-link,.sessions a,summary {min-height:44px}
+button,.button,.game-link {display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:var(--deep);font:inherit;font-size:14px;font-weight:670;border:1px solid #9db4a7;border-radius:8px;padding:10px 16px;cursor:pointer;line-height:1.35}
+button:hover,.button:hover,.game-link:hover {background:#eaf2ed;text-decoration:none}
+.primary {border-color:var(--deep);background:var(--deep);color:white}
+.primary:hover {background:var(--green);color:white}
+:focus-visible {outline:3px solid var(--sky);outline-offset:3px}
+input,textarea,select {border:1px solid #94aa9e;border-radius:7px;background:white;color:var(--ink);min-height:46px;width:100%;max-width:100%;padding:9px 12px;font:inherit}
+label {display:block;font-weight:640;font-size:14px;margin-bottom:6px}
+fieldset {min-width:0;margin:0 0 20px;padding:0;border:0}
+legend,summary {font-weight:680;color:var(--deep)}
+legend {font-size:21px}
+form p {margin-bottom:18px}
+form>button.primary {margin-top:8px}
+.helptext,.notice,.error,.errorlist {font-size:14px}
+.helptext {color:var(--muted);display:block;margin-top:5px}
+.error,.errorlist,.notice.error {color:var(--error)}
+.notice,.errorlist {border-left:4px solid;padding:12px 17px;background:#fff;border-radius:4px;margin-bottom:18px}
+.errorlist {list-style:none}
+.entry {margin:clamp(16px,6vw,80px) auto;display:grid;grid-template-columns:1.05fr 1fr;min-height:470px;background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.entry-form {padding:clamp(25px,5vw,68px);align-self:center}
+.entry-form h1 {font-size:clamp(45px,5.3vw,74px);max-width:8ch;font-weight:750;line-height:.98;margin:14px 0 17px}
+.dot {color:var(--green)}
+.intro {color:var(--muted);font-size:17px;max-width:32ch;margin-bottom:30px}
+.entry-form .primary {width:100%;justify-content:space-between;min-height:49px;margin-top:14px}
+.code-input {font:600 23px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;min-height:56px}
+.code-input::placeholder {color:#72847b;opacity:1}
+.court-art {position:relative;isolation:isolate;overflow:hidden;background-color:#b6cfb7;background-image:radial-gradient(#73917c65 .7px,transparent .9px);background-size:4px 4px}
+.court-lines {position:absolute;width:79%;height:86%;left:12%;top:7%;transform:rotate(26deg);background:
+linear-gradient(to bottom,transparent 33%,#fff4 33% 67%,transparent 67%),
+linear-gradient(to bottom,transparent calc(33% - 2px),#f4f5d7 calc(33% - 2px) calc(33% + 2px),transparent calc(33% + 2px) calc(67% - 2px),#f4f5d7 calc(67% - 2px) calc(67% + 2px),transparent calc(67% + 2px)),
+radial-gradient(#d3e3b933 .8px,transparent 1px),#37775b;background-size:auto,auto,3px 3px,auto;border:4px solid #f4f5d7;box-shadow:0 0 0 22px #96b39a65}
+.service {position:absolute;inset:0 49%;background:linear-gradient(#f4f5d7 0 33%,transparent 33% 67%,#f4f5d7 67%)}
+.net {position:absolute;z-index:1;left:-3%;width:106%;height:6px;top:50%;background:#224d3c;border-top:2px solid #fff9df;box-shadow:0 5px 0 #183e3145}
+.ball,.ball-shadow {position:absolute;left:56%;top:35%;width:clamp(50px,6.5vw,86px);aspect-ratio:1;border-radius:50%}
+.ball {z-index:2;transform:rotate(-22deg);background:
+radial-gradient(ellipse at 31% 27%,#73812d 0 6%,transparent 7%),
+radial-gradient(ellipse at 69% 17%,#7b8937 0 5%,transparent 6%),
+radial-gradient(ellipse at 66% 48%,#77852e 0 8%,transparent 9%),
+radial-gradient(ellipse at 25% 65%,#6f7b2b 0 7%,transparent 8%),
+radial-gradient(ellipse at 61% 88%,#677526 0 6%,transparent 7%),
+radial-gradient(circle at 30% 18%,#fff49a,var(--yellow) 63%,#b6a547 100%);box-shadow:inset -3px -3px 8px #797b3140}
+.ball-shadow {transform:translate(15px,26px) scale(.84);background:#173c2f65;filter:blur(5px)}
+.division-head {padding:clamp(20px,3vw,38px);border-radius:14px;background:#e1ede4;border:1px solid #c9dccf}
+.division-head p:last-child {color:var(--muted);font-size:15px}
+.division-head h1 {font-size:clamp(34px,4.4vw,56px)}
+.tabs {gap:20px;border-bottom:1px solid var(--line);margin:8px 0 20px}
+.tabs a,.sessions a {display:inline-flex;min-height:46px;align-items:center;font-weight:650}
+.tabs a {border-bottom:3px solid transparent}
+.tabs a[aria-current] {border-color:var(--green)}
+.sessions {gap:8px;margin:0 0 16px}
+.sessions a {padding:6px 13px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.sessions a[aria-current] {background:var(--deep);border-color:var(--deep);color:white}
+.live {margin-bottom:16px;display:flex;gap:10px 24px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.live strong {border-radius:4px;background:#e7eeca;color:var(--deep);padding:4px 7px;margin-right:5px}
+.session-title {justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}
+.round {margin-top:18px}
+.wave {margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px 12px}
+.wave>h5 {grid-column:1/-1;color:var(--muted);font-size:11px}
+.match {display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:9px;background:#fcfdfb}
+.court {color:var(--green);grid-column:1/-1;font-size:11px}
+.sides {min-width:0;font-size:15px;font-weight:560}
+.sides>div {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sides>div+div {border-top:1px dotted var(--line);margin-top:4px;padding-top:4px}
+.sides b,.standings td {font-variant-numeric:tabular-nums}
+.game-link {font-size:13px;padding:9px}
+.state {color:var(--muted);font-size:11px}
+.standings {width:100%;border-collapse:collapse}
+.standings th,.standings td {padding:11px 5px;border-bottom:1px solid var(--line);text-align:right}
+.standings th:first-child {text-align:left}
+.standings thead {color:var(--muted);font-size:13px}
+.standings tbody th {font-weight:620}
+.steps {list-style:none;display:flex;gap:5px;flex-wrap:wrap;padding:0;margin:0 0 18px}
+.steps li {border-bottom:3px solid var(--line);padding:6px 8px;color:var(--muted)}
+.steps li[aria-current] {border-color:var(--green);color:var(--deep)}
+.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.fields>p:first-child {grid-column:1/-1}
+.wizard>.primary {display:flex;margin-top:16px}
+.code-row {padding:10px 0;border-bottom:1px solid var(--line)}
+.code-row code {font-size:17px;color:var(--deep)}
+summary {cursor:pointer;padding:10px 0}
+details[open] summary {margin-bottom:15px}
+.actions select {width:auto;max-width:100%}
+@media(max-width:720px){
+  .wrap {width:min(100% - 28px,600px)}
+  main.wrap {padding-top:16px}
+  .nav-inner {min-height:62px}
+  .brand {font-size:23px}
+  .mast nav,.nav-inner {gap:8px}
+  .entry {grid-template-columns:1fr;margin:12px auto 0;min-height:0}
+  .entry-form {padding:25px}
+  .entry-form h1 {font-size:47px;max-width:100%}
+  .entry-form .meta {font-size:11px}
+  .intro {margin-bottom:20px}
+  .court-art {height:150px;grid-row:1}
+  .court-lines {width:58%;height:255%;left:24%;top:-76%;transform:rotate(38deg)}
+  .ball,.ball-shadow {left:62%;top:23%}
+  .fields {grid-template-columns:1fr}
+  .steps li {padding:6px 4px;font-size:12px}
+  .tabs {gap:15px}
+  .panel,.session {padding:17px}
+  .match {grid-template-columns:1fr}
+  .game-link,.state {justify-self:start}
+  .standings {font-size:14px}
+  .standings th,.standings td {padding:10px 4px}
+  .sides {width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
