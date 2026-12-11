@@ -1,6 +1,17 @@
 # Build log
 
-Local build in progress.
+## Summary after Step 8
+
+Courtside runs locally with the staff wizard, team and scramble schedules, division codes, score entry and locking, audit history and standings. Rachel’s four-team league produces 32 matches over four weeks, 16 per team. All 20 tests passed on both SQLite and PostgreSQL. The [phone and desktop screenshots](screenshots/) cover all five required screens.
+
+| Demo division | Player | Spectator |
+| --- | --- | --- |
+| Men’s Intermediate | `ACE-234` | `SEE-234` |
+| Beginner Scramble | `RAY-789` | `SEE-789` |
+
+The local staff account is `court-demo`. The first seed run generates its password. See the [README](../README.md) for startup and password reset instructions.
+
+**Remaining work** is Eli’s review, publication to a remote repository, deployment and verification at a public URL. The Render configuration and production server were tested locally. Work stopped at the Step 8 local gate.
 
 ## Step 1 · Project skeleton
 
@@ -29,3 +40,9 @@ Connected code entry, dated schedules with now/next waves, standings, remembered
 ## Step 7 · Design and demo
 
 Applied the court palette, mobile layouts, keyboard focus styles and large touch targets. Added an idempotent demo with two divisions, four scored games and a locally generated staff password. Production seeding leaves staff credentials to the environment. All 18 tests passed. Playwright captured [ten screenshots](screenshots/) of home, schedule, standings, score entry and wizard at 375px and 1280px. Both sizes passed horizontal overflow, visible control height and JavaScript error checks.
+
+## Step 8 · Local deployment checks
+
+Added the executable build script, validated the Blueprint against Render’s schema and documented setup and demo access. Ran the build twice against disposable PostgreSQL to check initial creation and repeat builds. Local HTTPS requests to Gunicorn loaded the home page, WhiteNoise’s hashed CSS, both demo schedules and the staff desk after sign-in. Django’s deployment check reported two HSTS advisories about subdomains and preloading. HTTPS enforcement is scoped to the configured host.
+
+Final integration checks caught two edge cases. Even game counts now stay exact for odd team rosters after an odd-count week, and a score in any division protects that session from regeneration. The full 20-test suite passed on SQLite and PostgreSQL. Django system and migration-drift checks passed. The local-only stop follows AGENTS.md.

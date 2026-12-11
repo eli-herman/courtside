@@ -7,6 +7,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from .models import Division, Game, League
+from .services import save_roster, schedule_games
 
 
 class StaffFlow(TestCase):
@@ -66,6 +67,19 @@ class StaffFlow(TestCase):
         self.assertFalse(Game.objects.filter(pk__in=old_future).exists())
         self.assertEqual(game.edits.count(), 1)
         self.assertEqual(self.division.teams.count(), 5)
+
+    def test_regeneration_skips_session_with_score_in_another_division(self):
+        self.build_league()
+        other = Division.objects.create(league=self.league, level="beginner", kind="scramble",
+                                        games_per_session=[1] * 4)
+        save_roster(other, [[(name, "")] for name in "WXYZ"])
+        sessions = list(self.league.sessions.all())
+        schedule_games(other, sessions, {s.pk for s in sessions})
+        game = other.games.first()
+        self.client.post(reverse("edit_score", args=[other.pk, game.pk]), {"score_a": 11, "score_b": 8})
+        original = set(self.division.games.filter(session=game.session).values_list("pk", flat=True))
+        self.client.post(reverse("future", args=[self.division.pk]))
+        self.assertEqual(set(self.division.games.filter(session=game.session).values_list("pk", flat=True)), original)
 
     def test_staff_access_and_self_removal(self):
         self.client.post(reverse("admins"), {"username":"helper", "password":"an example temporary passphrase"})

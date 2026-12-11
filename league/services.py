@@ -51,8 +51,9 @@ def generate(league_id):
 def regenerate(division):
     # Both score writers and schedule writers lock the division first.
     Division.objects.select_for_update().get(pk=division.pk)
-    sessions = list(division.league.sessions.all())
-    scored = set(division.games.filter(score_a__isnull=False).values_list("session_id", flat=True))
+    sessions = list(division.league.sessions.select_for_update())
+    scored = set(Game.objects.filter(session__league=division.league, score_a__isnull=False)
+                 .values_list("session_id", flat=True))
     eligible = {s.pk for s in sessions if s.date >= timezone.localdate() and s.pk not in scored}
     if eligible:
         division.games.filter(session_id__in=eligible).delete()
@@ -67,7 +68,8 @@ def games_for(division):
 
 
 def record_score(game, data, who):
-    # Caller holds the division and game locks through commit.
+    # Serialize the first score in any division with session regeneration.
+    Session.objects.select_for_update().get(pk=game.session_id)
     ScoreEdit.objects.create(game=game, old_a=game.score_a, old_b=game.score_b,
                              new_a=data["score_a"], new_b=data["score_b"], who=who)
     game.score_a, game.score_b = data["score_a"], data["score_b"]

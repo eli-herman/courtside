@@ -7,5 +7,5 @@ catch {b.textContent = 'Select code to copy';}
 });</script></section>
 <details class="panel" {% if roster_form.errors %}open{% endif %}><summary>Roster and future sessions</summary>
 <form method="post" action="{% url 'add_players' division.pk %}">{% csrf_token %}{{ roster_form.as_p }}<button>Add to roster</button></form>
-<form method="post" action="{% url 'future' division.pk %}">{% csrf_token %}<p>Update today’s and future sessions that have no recorded scores in this division.</p><button>Regenerate future sessions</button></form></details>
+<form method="post" action="{% url 'future' division.pk %}">{% csrf_token %}<p>Update this division’s games in today’s and future sessions that have no recorded scores.</p><button>Regenerate future sessions</button></form></details>
 <section class="panel"><h2>Standings</h2>{% include "league/standings.html" %}</section><h2>Schedule</h2>{% include "league/schedule.html" with manage=True %}{% endblock %}

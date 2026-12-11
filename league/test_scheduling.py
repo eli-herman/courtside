@@ -47,8 +47,22 @@ class ScheduleTests(TestCase):
                 self.assertEqual(sum(pairs.values()), size * sum(counts) // 2)
                 self.assertLessEqual(max(played.values()) - min(played.values()), 1)
                 if counts == [size-1]:
+                    self.assertEqual(len(schedule[0]), size)
                     self.assertEqual(set(pairs), set(combinations(range(size), 2)))
                 self.assertTrue(all(sum(map(len, rnd))*2 < size for s in schedule for rnd in s))
+
+    def test_even_week_after_odd_week_has_exact_game_count(self):
+        for size in (3, 5, 7, 9):
+            counts = [1, 2, 4, 3, 1, 6, 1]
+            schedule = team_schedule(range(size), counts, 3)
+            for n, session in zip(counts, schedule):
+                played, _ = self.team_counts([session], 3)
+                totals = [played[i] for i in range(size)]
+                self.assertLessEqual(max(totals) - min(totals), 1)
+                if n % 2 == 0:
+                    self.assertEqual(set(totals), {n})
+            played, _ = self.team_counts(schedule, 3)
+            self.assertEqual(set(played.values()), {sum(counts)})
 
     def test_seven_player_scramble(self):
         schedule = scramble_schedule(range(7), [5, 5, 1], 3, 42)
